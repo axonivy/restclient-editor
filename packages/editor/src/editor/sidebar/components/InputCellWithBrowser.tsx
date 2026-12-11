@@ -1,9 +1,9 @@
 import {
   BasicDialogHeader,
   BasicInput,
+  BrowserDialogContent,
   Button,
   Dialog,
-  DialogContent,
   DialogTrigger,
   InputGroup,
   selectNextPreviousCell,
@@ -70,10 +70,10 @@ export const InputCellWithBrowser = <TData extends RowData>({ cell, activeBrowse
           </TooltipProvider>
         )}
       </InputGroup>
-      <DialogContent className='h-[80vh]'>
+      <BrowserDialogContent>
         <BasicDialogHeader title={t('dialog.browser.title')} description={t('dialog.browser.description')} />
         <Browser value={value} onChange={updateValue} close={() => setOpen(false)} activeBrowsers={activeBrowsers} />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
