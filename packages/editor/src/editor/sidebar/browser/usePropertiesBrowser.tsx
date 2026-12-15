@@ -7,9 +7,12 @@ import { useBrowserData } from './browser-data';
 
 export const PROPERTIES_BROWSER_ID = 'Properties';
 
+type RestPropertyMetaWithOptionalDeprecated = Omit<RestPropertyMeta, 'deprecated'> & { deprecated?: boolean };
+
 export const usePropertiesBrowser = (initialSearch: string): Browser => {
+  const { t } = useTranslation();
   const meta = useMeta('meta/properties/all', undefined);
-  const properties = useBrowserData(meta, propertiesToBrowserNode);
+  const properties = useBrowserData(meta, prop => propertiesToBrowserNode(prop, t('label.deprecated')));
   const browser = useBrowser(properties, { initialSearch });
   return {
     name: PROPERTIES_BROWSER_ID,
@@ -20,10 +23,13 @@ export const usePropertiesBrowser = (initialSearch: string): Browser => {
   };
 };
 
-const propertiesToBrowserNode = (prop: RestPropertyMeta): BrowserNode<RestPropertyMeta> => {
+export const propertiesToBrowserNode = (prop: RestPropertyMeta, deprecatedLabel: string): BrowserNode<RestPropertyMeta> => {
+  const description = prop.description ?? '';
+  const isDeprecated = (prop as RestPropertyMetaWithOptionalDeprecated).deprecated === true;
   return {
     value: prop.property,
-    info: prop.description ?? '',
+    valueClassName: isDeprecated ? 'line-through' : undefined,
+    info: isDeprecated ? [deprecatedLabel, description].filter(Boolean).join(' — ') : description,
     data: prop,
     children: []
   };

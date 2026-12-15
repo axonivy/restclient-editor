@@ -74,7 +74,9 @@ test('properties apply', async ({ page }) => {
   const browser = new Browser(page);
   await expect(browser.view).toBeVisible();
   await browser.view.getByRole('textbox').clear();
-  await browser.table.expectToHaveRowCount(6);
+  await browser.table.expectToHaveRowCount(7);
+  const deprecatedProperty = browser.table.locator.getByText('NTLM.workspace');
+  await expect(deprecatedProperty).toHaveCSS('text-decoration-line', 'line-through');
   await browser.table.row(0).locator.click();
   await browser.view.getByRole('button', { name: 'Apply' }).click();
   await editor.detail.properties.row(0).expectToHaveColumnValues('Text', 'jersey.client.pool.maxConnections', 'theWorker');

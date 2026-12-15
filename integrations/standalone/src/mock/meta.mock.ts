@@ -3,6 +3,7 @@ import type { JavaType, OpenApiSpec, RestClientIcon, RestPropertyMeta } from '@a
 export const META_PROPS = [
   {
     property: 'jersey.client.pool.maxConnections',
+    deprecated: false,
     description:
       'Maximum number of connections to pool.\nOnly has an effect if no or the Apache connector provider is set.\nOnly has an effect when set in the REST Client Editor, cannot be changed during execution.',
     defaultValue: '5',
@@ -10,27 +11,38 @@ export const META_PROPS = [
   },
   {
     property: 'jersey.config.client.readTimeout',
+    deprecated: false,
     description: 'Read timeout interval, in milliseconds.',
     defaultValue: '30000',
     examples: []
   },
-  { property: 'JSON.Mapper.INVERSE_READ_WRITE_ACCESS', description: '', defaultValue: 'false', examples: [] },
+  { property: 'JSON.Mapper.INVERSE_READ_WRITE_ACCESS', deprecated: false, description: '', defaultValue: 'false', examples: [] },
   {
     property: 'username',
+    deprecated: false,
     description: 'The username used for authentication by Basic, Digest or NTLM authentication.',
     defaultValue: '',
     examples: []
   },
   {
     property: 'password',
+    deprecated: false,
     description: 'The password used for authentication by Basic, Digest or NTLM authentication.',
     defaultValue: '',
     examples: []
   },
   {
     property: 'SSL.keyAlias',
+    deprecated: false,
     description:
       'The keystore key alias to use if the SSL connection to the REST service is configured to use client authentication.\nThis configuration can only be set in the REST Client configuration and cannot be configured in the REST Client call step.\nBy default no keystore key alias is definied.',
+    defaultValue: '',
+    examples: []
+  },
+  {
+    property: 'NTLM.workspace',
+    deprecated: true,
+    description: 'Something something ntlm',
     defaultValue: '',
     examples: []
   }
