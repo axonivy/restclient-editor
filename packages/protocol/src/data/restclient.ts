@@ -78,6 +78,7 @@ export interface RestClientSaveDataArgs {
 }
 export interface RestPropertyMeta {
   defaultValue: string;
+  deprecated: boolean;
   description: string;
   examples: string[];
   property: string;

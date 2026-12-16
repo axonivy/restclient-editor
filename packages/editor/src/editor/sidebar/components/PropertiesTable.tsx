@@ -30,7 +30,8 @@ export const PropertiesTable = ({ data, onChange }: PropertiesTableProps) => {
   const columns = useMemo(
     () =>
       columnHelper.columns([
-        columnHelper.accessor('type', {
+        columnHelper.accessor((property): string | undefined => property.type, {
+          id: 'type',
           header: ({ column }) => <SortableHeader column={column} name={t('common.label.type')} />,
           cell: cell => (
             <SelectCell
@@ -47,7 +48,8 @@ export const PropertiesTable = ({ data, onChange }: PropertiesTableProps) => {
           header: ({ column }) => <SortableHeader column={column} name={t('common.label.name')} />,
           cell: cell => <InputCellWithBrowser cell={cell} activeBrowsers={['PROPERTIES']} />
         }),
-        columnHelper.accessor('value', {
+        columnHelper.accessor((property): string | undefined => property.value, {
+          id: 'value',
           header: ({ column }) => <SortableHeader column={column} name={t('common.label.value')} />,
           cell: cell => {
             return cell.row.original.type === 'PASSWORD' ? <InputCell cell={cell} type='password' /> : <InputCell cell={cell} />;
