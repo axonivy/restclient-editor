@@ -13,7 +13,7 @@ test('propertiesToBrowserNode marks deprecated properties and applies a striketh
   expect(propertiesToBrowserNode(property, 'Deprecated')).toEqual({
     value: 'old.property',
     valueClassName: 'line-through',
-    info: 'Deprecated — An old setting.',
+    info: 'Deprecated - An old setting.',
     data: property,
     children: []
   });

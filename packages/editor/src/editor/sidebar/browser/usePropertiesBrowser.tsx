@@ -29,7 +29,7 @@ export const propertiesToBrowserNode = (prop: RestPropertyMeta, deprecatedLabel:
   return {
     value: prop.property,
     valueClassName: isDeprecated ? 'line-through' : undefined,
-    info: isDeprecated ? [deprecatedLabel, description].filter(Boolean).join(' — ') : description,
+    info: isDeprecated ? [deprecatedLabel, description].filter(Boolean).join(' - ') : description,
     data: prop,
     children: []
   };
