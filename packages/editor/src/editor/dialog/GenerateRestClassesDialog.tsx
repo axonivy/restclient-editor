@@ -39,7 +39,7 @@ export const GenerateRestClassesDialog = ({ children }: { children: ReactNode })
           <TooltipContent>{t('dialog.OpenAPI.generator')}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent onCloseAutoFocus={e => e.preventDefault()} className='max-w-140!'>
+      <DialogContent finalFocus={false} className='max-w-140!'>
         <OpenApiClassGeneratorDialog closeDialog={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
