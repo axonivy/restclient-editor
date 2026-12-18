@@ -47,7 +47,7 @@ export const AddRestClientDialog = ({ table, children }: { table: Table<DataTabl
           <TooltipContent>{shortcut.label}</TooltipContent>
         </Tooltip>
       </TooltipProvider>
-      <DialogContent onCloseAutoFocus={e => e.preventDefault()} className='max-w-140!'>
+      <DialogContent finalFocus={false} className='max-w-140!'>
         <AddDialogContent table={table} closeDialog={() => onAddDialogOpenChange(false)} />
       </DialogContent>
     </Dialog>
